@@ -1,11 +1,11 @@
 [project]
 name = "osu-tools-py"
-version = "0.1.7"
+version = "0.1.8"
 description = "A Python wrapper for osu! tools using pythonnet"
 readme = "README.md"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.16"
 dependencies = [
-    "pythonnet>=3.0.5",
+    "pythonnet>=3.2.0",
 ]
 
 [build-system]

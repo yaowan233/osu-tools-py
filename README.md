@@ -155,7 +155,7 @@ class CalculationResult:
 If you want to modify the C# logic or build the wheels yourself:
 
 1.  **Requirements**:
-    *   Python 3.10+
+    *   CPython 3.11–3.15
     *   .NET 8.0 SDK
     *   `uv` (Python package manager)
 

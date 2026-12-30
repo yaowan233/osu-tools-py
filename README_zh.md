@@ -150,7 +150,7 @@ class CalculationResult:
 如果你想修改 C# 逻辑或自己构建 Wheel 包：
 
 1.  **环境要求**:
-    *   Python 3.10+
+    *   CPython 3.11–3.15
     *   .NET 8.0 SDK
     *   `uv` (Python 包管理器)
 

@@ -1,25 +1,22 @@
-from src.osu_tools.calculator import OsuCalculator
+from pathlib import Path
 
-# 1. 实例化 (只需指定一次 DLL 路径)
-# 如果你的 published_output 文件夹就在当前目录的 osu-tools 下，甚至不需要传参数
-calc = OsuCalculator()
+from osu_tools import OsuCalculator
 
-# 2. 调用计算
-# 示例：Standard, HDDT, 98% Acc
-result = calc.calculate(
-    file_path="test5.osu",
-    mode=0,
-    mods=["DT", "HD", "HR"],
-    acc=95.94,
-    combo=331,
-    statistics={'great': 457, 'miss': 9, 'ok': 23, 'meh': 0, 'slider_tail_hit': 244, 'large_tick_hit': 15}
-)
 
-if "error" in result:
-    print("出错啦:", result["error"])
-else:
-    print(f"歌名: {result['stats_used']}")
-    print(f"Stars: {result['stars']:.2f}")
-    print(f"PP: {result['pp']:.2f}")
-    print(f"max_combo: {result['max_combo']:.2f}")
+def test_calculator():
+    result = OsuCalculator().calculate(
+        file_path=str(Path(__file__).with_name("test.osu")),
+        mode=0,
+        mods=["HD", "DT"],
+        acc=98.0,
+    )
+    assert result.is_success, result.error
+    assert result.stars > 0
+    assert result.pp > 0
+    assert result.max_combo > 0
+    print(f"{result.stars:.2f} stars, {result.pp:.2f} pp, {result.max_combo}x")
+
+
+if __name__ == "__main__":
+    test_calculator()
 

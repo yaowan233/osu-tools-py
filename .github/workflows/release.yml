@@ -40,7 +40,7 @@ jobs:
 
       - name: Check Version matches Tag
         run: |
-          PROJECT_VERSION=$(uv run python -c "import tomli; print(tomli.load(open('pyproject.toml', 'rb'))['project']['version'])" 2>/dev/null || grep -m 1 'version = ' pyproject.toml | cut -d '"' -f 2)
+          PROJECT_VERSION=$(uv version --short)
           TAG_VERSION=${GITHUB_REF#refs/tags/v}
           
           echo "Project Version: $PROJECT_VERSION"
